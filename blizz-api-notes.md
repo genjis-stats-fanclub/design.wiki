@@ -1,3 +1,4 @@
+```
 /teams/{team id}:
 	id: unique identifier (int)
 	availableLanguages: ????
@@ -185,3 +186,4 @@ match data:
 	showEndTime: true?
 
 /schedule
+```
