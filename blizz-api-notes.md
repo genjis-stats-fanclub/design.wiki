@@ -150,7 +150,7 @@ Returns all players depending on passed query params.
 
 ## **/teams/{teamId}**
 
-Returns _TeamType_.
+Returns [TeamType](#TeamType).
 
 # **Unstyled info**
 
