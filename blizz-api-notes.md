@@ -28,9 +28,8 @@ All routes listed below are based upon the base path **https://api.overwatchleag
   ]
 }
 ```
-
+## **/teams/{team id}**
 ```
-/teams/{team id}:
 	id: unique identifier (int)
 	availableLanguages: ????
 	handle: probably the ingame name of the team account
