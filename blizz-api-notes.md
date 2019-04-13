@@ -66,7 +66,7 @@ Returns details for a specific player. This also returns the full info on player
             attributes: {
                 heroes: string[];           // Hero names (i.e. ['doomfist', 'genji', 'pharah'])
                 player_number: number;      // Jersey number
-                preferred_slot: strig;      // A number in a string (i.e. "5")
+                preferred_slot: string;     // A number in a string (i.e. "5")
                 role: "offense" | "support" | "tank";
             },
             attributesVersion: "1.0.0";
