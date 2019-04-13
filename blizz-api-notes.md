@@ -1,3 +1,34 @@
+# Overwatch League API Documentation
+
+## Base Path
+
+All routes listed below are based upon the base path **https://api.overwatchleague.com**.
+
+## **/stats/players**
+
+### **Response**
+
+```typescript
+{
+  "data": [
+    {
+      playerId: number;
+      teamId: number;
+      role: "offense" | "support" | "tank";
+      name: string;
+      team: "ATL" | "BOS" | "CDH" | "DAL" | "FLA" | "GLA" | "GZC" | "HOU" | "HZS" | "LDN" | "PAR" | "PHI" | "SHD" | "SFS" | "TOR" | "VAN" | "WAS";
+      eliminations_avg_per_10m: number;     // Decimal (ex. 19.802417240666667)
+      deaths_avg_per_10m: number;           // Decimal (ex. 3.8020641102079997)
+      hero_damage_avg_per_10m: number;      // Decimal (ex. 6786.806857094964)
+      healing_avg_per_10m: number;          // Decimal (ex. 0.20422892074391497)
+      ultimates_earned_avg_per_10m: number; // Decimal (ex. 2.6403222987555557)
+      final_blows_avg_per_10m: number;      // Decimal (ex. 5.333451043486223)
+      time_played_total: number;            // Decimal (ex. 22724.49845546484)
+    }
+  ]
+}
+```
+
 ```
 /teams/{team id}:
 	id: unique identifier (int)
