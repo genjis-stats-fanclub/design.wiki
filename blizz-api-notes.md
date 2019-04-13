@@ -132,7 +132,7 @@ Returns details for a specific player. This also returns the full info on player
 }
 ```
 
-## **/teams/{team id}**
+## **/teams/{teamId}**
 
 Response mirrors the PlayerType structure. Does not have "data" key for some reason.
 
