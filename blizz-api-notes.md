@@ -69,13 +69,13 @@ A single OWL team.
           id: number;
           competitorId: number; // team.id
           value: string;        // Social media URL
-          accountType: "TWITTER" | "INSTAGRAM" | "FACEBOOK";
+          accountType: "TWITTER" | "INSTAGRAM" | "FACEBOOK";  // TODO: Check for other possibilities
           isPublic: boolean;
       },
   ],
   game: "OVERWATCH";
   attributes: {
-      "team_guid": "0x0D70000000000053"
+      "team_guid": "0x0D70000000000053";  // No clue what this is about
   };
   attributesVersion: "1.0.0",
   divisions: [
