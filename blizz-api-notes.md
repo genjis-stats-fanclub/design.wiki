@@ -1,5 +1,3 @@
-# Overwatch League API Documentation
-
 ## Base Path
 
 All routes listed below are based upon the base path **https://api.overwatchleague.com**.
