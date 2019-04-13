@@ -1,148 +1,144 @@
-## Base Path
+# Shared Types
+
+Object structures are shared in various API responses. Below is a list of those shared structures.
+
+### **RoleType**
+
+The role assigned to a player.
+
+```typescript
+'offense' | 'support' | 'tank';
+```
+
+### **PlayerType**
+
+A single OWL player.
+
+```typescript
+{
+  playerId: number;
+  teamId: number;
+  role: RoleType;
+  name: string;
+  team: 'ATL' |
+    'BOS' |
+    'CDH' |
+    'DAL' |
+    'FLA' |
+    'GLA' |
+    'GZC' |
+    'HOU' |
+    'HZS' |
+    'LDN' |
+    'PAR' |
+    'PHI' |
+    'SHD' |
+    'SFS' |
+    'TOR' |
+    'VAN' |
+    'WAS';
+  eliminations_avg_per_10m: number; // Decimal (ex. 19.802417240666667)
+  deaths_avg_per_10m: number; // Decimal (ex. 3.8020641102079997)
+  hero_damage_avg_per_10m: number; // Decimal (ex. 6786.806857094964)
+  healing_avg_per_10m: number; // Decimal (ex. 0.20422892074391497)
+  ultimates_earned_avg_per_10m: number; // Decimal (ex. 2.6403222987555557)
+  final_blows_avg_per_10m: number; // Decimal (ex. 5.333451043486223)
+  time_played_total: number; // Decimal (ex. 22724.49845546484)
+}
+```
+
+### **TeamType**
+
+A single OWL team.
+
+```typescript
+{
+  id: number;
+  availableLanguages: [
+      "en",
+      "ko",
+      "zh-cn"
+  ];
+  handle: string;         // name.number (i.e. "washington.8916")
+  name: string;           // Team name
+  homeLocation: string;   // Team city (i.e. "Washington, DC")
+  primaryColor: string;   // Hex color code (i.e. "990034")
+  secondaryColor: string; // Hex color code (i.e. "003768")
+  accounts: [
+      {
+          id: number;
+          competitorId: number; // team.id
+          value: string;        // Social media URL
+          accountType: "TWITTER" | "INSTAGRAM" | "FACEBOOK";
+          isPublic: boolean;
+      },
+  ],
+  game: "OVERWATCH";
+  attributes: {
+      "team_guid": "0x0D70000000000053"
+  };
+  attributesVersion: "1.0.0",
+  divisions: [
+      {
+          competitor: {
+              id: number;   // team.id
+          };
+          division: {
+              id: number;
+          }
+      }
+  ],
+  abbreviatedName: string;  // 3 letter team abbreviation (i.e. "WAS")
+  addressCountry: string;   // Country code (i.e. "US")
+  logo: string;             // URL
+  icon: string;             // URL
+  secondaryPhoto: string;   // URL
+  type: "TEAM"
+}
+```
+
+# API Routes
+
+### **Base Path**
 
 All routes listed below are based upon the base path **https://api.overwatchleague.com**.
 
-## **/stats/players**
+### **/stats/players**
 
 Returns all players depending on passed query params.
 
-### **Request**
+#### **Request**
 
 - Request Type: GET
 - Query Params:
   - stage_id: "regular_season" | "postseason"
   - season: 2018 | 2019
 
-### **Response**
+#### **Response**
 
 ```typescript
 {
-  data: [
-    {
-      playerId: number;
-      teamId: number;
-      role: "offense" | "support" | "tank";
-      name: string;
-      team: "ATL" | "BOS" | "CDH" | "DAL" | "FLA" | "GLA" | "GZC" | "HOU" | "HZS" | "LDN" | "PAR" | "PHI" | "SHD" | "SFS" | "TOR" | "VAN" | "WAS";
-      eliminations_avg_per_10m: number;     // Decimal (ex. 19.802417240666667)
-      deaths_avg_per_10m: number;           // Decimal (ex. 3.8020641102079997)
-      hero_damage_avg_per_10m: number;      // Decimal (ex. 6786.806857094964)
-      healing_avg_per_10m: number;          // Decimal (ex. 0.20422892074391497)
-      ultimates_earned_avg_per_10m: number; // Decimal (ex. 2.6403222987555557)
-      final_blows_avg_per_10m: number;      // Decimal (ex. 5.333451043486223)
-      time_played_total: number;            // Decimal (ex. 22724.49845546484)
-    }
-  ]
+  data: PlayerType[];
 }
 ```
 
-## **/players/{playerId}**
+### **/players/{playerId}**
 
 Returns details for a specific player. This also returns the full info on player teams.
 
 ```typescript
 {
-    data: {
-        player: {
-            id: number;   // playerId
-            availableLanguages: [
-                "en",
-                "ko",
-                "zh-cn"
-            ];
-            handle: string; // name.number (i.e. "ado.1587")
-            name: string;
-            homeLocation: string; // city? (i.e. "Chungju")
-            accounts: [
-                {
-                    id: number;
-                    competitorId: number;   // playerId
-                    value: string;          // Social media URL (i.e. https://twitter.com/OW_Ado)
-                    accountType: "TWITTER" | "TWITCH";
-                    isPublic: boolean;
-                }
-            ];
-            game: "OVERWATCH",
-            attributes: {
-                heroes: string[];           // Hero names (i.e. ['doomfist', 'genji', 'pharah'])
-                player_number: number;      // Jersey number
-                preferred_slot: string;     // A number in a string (i.e. "5")
-                role: "offense" | "support" | "tank";
-            },
-            attributesVersion: "1.0.0";
-            familyName: string;             // Last Name
-            givenName: string;              // First Name
-            nationality: "KR";
-            headshot: string;               // URL of player portrait
-
-            // TODO Team type matches structure of /teams/{team id} - create type?
-            teams: [
-                {
-                    team: {
-                        id: number;
-                        availableLanguages: [
-                            "en",
-                            "ko",
-                            "zh-cn"
-                        ];
-                        handle: string;         // name.number (i.e. "washington.8916")
-                        name: string;           // Team name
-                        homeLocation: string;   // Team city (i.e. "Washington, DC")
-                        primaryColor: string;   // Hex color code (i.e. "990034")
-                        secondaryColor: string; // Hex color code (i.e. "003768")
-                        accounts: [
-                            {
-                                id: number;
-                                competitorId: number; // team.id
-                                value: string;        // Social media URL
-                                accountType: "TWITTER" | "INSTAGRAM" | "FACEBOOK";
-                                isPublic: boolean;
-                            },
-                        ],
-                        game: "OVERWATCH";
-                        attributes: {
-                            "team_guid": "0x0D70000000000053"
-                        };
-                        attributesVersion: "1.0.0",
-                        divisions: [
-                            {
-                                competitor: {
-                                    id: number;   // team.id
-                                };
-                                division: {
-                                    id: number;
-                                }
-                            }
-                        ],
-                        abbreviatedName: string;  // 3 letter team abbreviation (i.e. "WAS")
-                        addressCountry: string;   // Country code (i.e. "US")
-                        logo: string;             // URL
-                        icon: string;             // URL
-                        secondaryPhoto: string;   // URL
-                        type: "TEAM"
-                    },
-                    player: {
-                        id: number;   // playerId
-                        type: "PLAYER"
-                    },
-                    flags: []
-                }
-            ],
-            type: "PLAYER"
-        }
-    },
-    meta: {}
+  data: PlayerType;
 }
 ```
 
-### **Response**
+### **/teams/{team id}**
 
-## **/teams/{team id}**
+Response mirrors the PlayerType structure. Does not have "data" key for some reason.
 
-### **Response**
+# **Unstyled info**
 
-```
-	id: unique identifier (int)
+<!-- 	id: unique identifier (int)
 	availableLanguages: ????
 	handle: probably the ingame name of the team account
 	name: team's name
@@ -201,10 +197,9 @@ Returns details for a specific player. This also returns the full info on player
 		streakNum: the number from the above streak (int)
 	schedule: list of the matches
 		matches formatted like matches below
-	aboutUrl: link to overwatchleague.com/teams ????
+	aboutUrl: link to overwatchleague.com/teams ???? -->
 
-
-/players/{player id}
+<!-- /players/{player id}
 	data: (dictionary)
 		id
 		availableLanguages
@@ -244,9 +239,9 @@ Returns details for a specific player. This also returns the full info on player
 				type: "PLAYER" thank you blizzard, very cool
 			flags: empty list?
 		type: "PLAYER" thank you blizzard, very cool
-	meta: empty dic?
+	meta: empty dic? -->
 
-
+```
 /matches (these are only concluded matches i think?)
 	content: massive list of matches
 	totalElements: number of matches? int
