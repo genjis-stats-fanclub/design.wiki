@@ -80,6 +80,30 @@ A single OWL team.
 }
 ```
 
+### **TeamAbbrType**
+
+Three digit abbreviations for team names.
+
+```typescript
+'ATL' |
+  'BOS' |
+  'CDH' |
+  'DAL' |
+  'FLA' |
+  'GLA' |
+  'GZC' |
+  'HOU' |
+  'HZS' |
+  'LDN' |
+  'PAR' |
+  'PHI' |
+  'SHD' |
+  'SFS' |
+  'TOR' |
+  'VAN' |
+  'WAS';
+```
+
 # API Routes
 
 ## **Base Path**
@@ -107,23 +131,7 @@ Returns all players depending on passed query params.
       teamId: number;
       role: RoleType;
       name: string;
-      team: 'ATL' |
-        'BOS' |
-        'CDH' |
-        'DAL' |
-        'FLA' |
-        'GLA' |
-        'GZC' |
-        'HOU' |
-        'HZS' |
-        'LDN' |
-        'PAR' |
-        'PHI' |
-        'SHD' |
-        'SFS' |
-        'TOR' |
-        'VAN' |
-        'WAS';
+      team: TeamAbbrType;
       eliminations_avg_per_10m: number; // Decimal (ex. 19.802417240666667)
       deaths_avg_per_10m: number; // Decimal (ex. 3.8020641102079997)
       hero_damage_avg_per_10m: number; // Decimal (ex. 6786.806857094964)
