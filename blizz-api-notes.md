@@ -10,7 +10,7 @@ The role assigned to a player.
 'offense' | 'support' | 'tank';
 ```
 
-## **SocialMediaAcctType**
+## **SocialMediaType**
 
 The types of social media accounts assigned to a Player or Team.  
 **TODO** Have not checked for all options
@@ -46,7 +46,7 @@ A single OWL team.
           id: number;
           competitorId: number; // team.id
           value: string;        // Social media URL
-          accountType: SocialMediaAcctType;
+          accountType: SocialMediaType;
           isPublic: boolean;
       },
   ],
