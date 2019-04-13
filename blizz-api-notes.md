@@ -4,11 +4,20 @@ All routes listed below are based upon the base path **https://api.overwatchleag
 
 ## **/stats/players**
 
+Returns all players depending on passed query params.
+
+### **Request**
+
+- Request Type: GET
+- Query Params:
+  - stage_id: "regular_season" | "postseason"
+  - season: 2018 | 2019
+
 ### **Response**
 
 ```typescript
 {
-  "data": [
+  data: [
     {
       playerId: number;
       teamId: number;
@@ -26,9 +35,112 @@ All routes listed below are based upon the base path **https://api.overwatchleag
   ]
 }
 ```
+
+## **/players/{playerId}**
+
+Returns details for a specific player. This also returns the full info on player teams.
+
+```typescript
+{
+    data: {
+        player: {
+            id: number;   // playerId
+            availableLanguages: [
+                "en",
+                "ko",
+                "zh-cn"
+            ];
+            handle: string; // name.number (i.e. "ado.1587")
+            name: string;
+            homeLocation: string; // city? (i.e. "Chungju")
+            accounts: [
+                {
+                    id: number;
+                    competitorId: number;   // playerId
+                    value: string;          // Social media URL (i.e. https://twitter.com/OW_Ado)
+                    accountType: "TWITTER" | "TWITCH";
+                    isPublic: boolean;
+                }
+            ];
+            game: "OVERWATCH",
+            attributes: {
+                heroes: string[];           // Hero names (i.e. ['doomfist', 'genji', 'pharah'])
+                player_number: number;      // Jersey number
+                preferred_slot: strig;      // A number in a string (i.e. "5")
+                role: "offense" | "support" | "tank";
+            },
+            attributesVersion: "1.0.0";
+            familyName: string;             // Last Name
+            givenName: string;              // First Name
+            nationality: "KR";
+            headshot: string;               // URL of player portrait
+
+            // TODO Team type matches structure of /teams/{team id} - create type?
+            teams: [
+                {
+                    team: {
+                        id: number;
+                        availableLanguages: [
+                            "en",
+                            "ko",
+                            "zh-cn"
+                        ];
+                        handle: string;         // name.number (i.e. "washington.8916")
+                        name: string;           // Team name
+                        homeLocation: string;   // Team city (i.e. "Washington, DC")
+                        primaryColor: string;   // Hex color code (i.e. "990034")
+                        secondaryColor: string; // Hex color code (i.e. "003768")
+                        accounts: [
+                            {
+                                id: number;
+                                competitorId: number; // team.id
+                                value: string;        // Social media URL
+                                accountType: "TWITTER" | "INSTAGRAM" | "FACEBOOK";
+                                isPublic: boolean;
+                            },
+                        ],
+                        game: "OVERWATCH";
+                        attributes: {
+                            "team_guid": "0x0D70000000000053"
+                        };
+                        attributesVersion: "1.0.0",
+                        divisions: [
+                            {
+                                competitor: {
+                                    id: number;   // team.id
+                                };
+                                division: {
+                                    id: number;
+                                }
+                            }
+                        ],
+                        abbreviatedName: string;  // 3 letter team abbreviation (i.e. "WAS")
+                        addressCountry: string;   // Country code (i.e. "US")
+                        logo: string;             // URL
+                        icon: string;             // URL
+                        secondaryPhoto: string;   // URL
+                        type: "TEAM"
+                    },
+                    player: {
+                        id: number;   // playerId
+                        type: "PLAYER"
+                    },
+                    flags: []
+                }
+            ],
+            type: "PLAYER"
+        }
+    },
+    meta: {}
+}
+```
+
+### **Response**
+
 ## **/teams/{team id}**
 
 ### **Response**
+
 ```
 	id: unique identifier (int)
 	availableLanguages: ????
@@ -51,7 +163,7 @@ All routes listed below are based upon the base path **https://api.overwatchleag
 	logo: link to .png of logo (not even transparent wtf)
 	icon: link to .svg of logo
 	players: list of players for team
-		players are formatted like the player object before 
+		players are formatted like the player object before
 		have additional attribute:
 		hometown: null again???
 		for some reason the heroes attribute includes link to logos for mobile?
@@ -169,7 +281,7 @@ match data:
 		game data:
 			id: i have no idea where this is used? but its different for each game
 			number: if its first or second or third...
-			points: 
+			points:
 				0: number of points for team 0
 				1: number of points for team 1
 			attributes:
@@ -211,7 +323,7 @@ match data:
 	actualStartDate: epoch for start
 	actualEndDate: epoch for end
 	startDate: i assume approximate epoch
-	endDate: approximate epoch 
+	endDate: approximate epoch
 	showStartTime: true?
 	showEndTime: true?
 
