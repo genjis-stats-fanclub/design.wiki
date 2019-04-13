@@ -29,6 +29,8 @@ All routes listed below are based upon the base path **https://api.overwatchleag
 }
 ```
 ## **/teams/{team id}**
+
+### **Response**
 ```
 	id: unique identifier (int)
 	availableLanguages: ????
