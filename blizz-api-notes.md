@@ -65,7 +65,7 @@ A single OWL team.
           }
       }
   ],
-  abbreviatedName: string;  // 3 letter team abbreviation (i.e. "WAS")
+  abbreviatedName: TeamAbbrType;
   addressCountry: string;   // Country code (i.e. "US")
   logo: string;             // URL
   icon: string;             // URL
