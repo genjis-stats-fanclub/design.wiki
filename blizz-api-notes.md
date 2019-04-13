@@ -10,41 +10,22 @@ The role assigned to a player.
 'offense' | 'support' | 'tank';
 ```
 
-## **PlayerType**
+## **SocialMediaAcctType**
 
-A single OWL player.
+The types of social media accounts assigned to a Player or Team.  
+**TODO** Have not checked for all options
 
 ```typescript
-{
-  playerId: number;
-  teamId: number;
-  role: RoleType;
-  name: string;
-  team: 'ATL' |
-    'BOS' |
-    'CDH' |
-    'DAL' |
-    'FLA' |
-    'GLA' |
-    'GZC' |
-    'HOU' |
-    'HZS' |
-    'LDN' |
-    'PAR' |
-    'PHI' |
-    'SHD' |
-    'SFS' |
-    'TOR' |
-    'VAN' |
-    'WAS';
-  eliminations_avg_per_10m: number; // Decimal (ex. 19.802417240666667)
-  deaths_avg_per_10m: number; // Decimal (ex. 3.8020641102079997)
-  hero_damage_avg_per_10m: number; // Decimal (ex. 6786.806857094964)
-  healing_avg_per_10m: number; // Decimal (ex. 0.20422892074391497)
-  ultimates_earned_avg_per_10m: number; // Decimal (ex. 2.6403222987555557)
-  final_blows_avg_per_10m: number; // Decimal (ex. 5.333451043486223)
-  time_played_total: number; // Decimal (ex. 22724.49845546484)
-}
+'TWITTER' | 'INSTAGRAM' | 'FACEBOOK' | 'TWITCH' | 'YOUTUBE_USER';
+```
+
+## **LanguageType**
+
+The languages that players can speak.
+**TODO** Have not checked for all options
+
+```typescript
+'en' | 'ko' | 'zh-cn';
 ```
 
 ## **TeamType**
@@ -54,11 +35,7 @@ A single OWL team.
 ```typescript
 {
   id: number;
-  availableLanguages: [
-      "en",
-      "ko",
-      "zh-cn"
-  ];
+  availableLanguages: LanguageType[];
   handle: string;         // name.number (i.e. "washington.8916")
   name: string;           // Team name
   homeLocation: string;   // Team city (i.e. "Washington, DC")
@@ -69,7 +46,7 @@ A single OWL team.
           id: number;
           competitorId: number; // team.id
           value: string;        // Social media URL
-          accountType: "TWITTER" | "INSTAGRAM" | "FACEBOOK";  // TODO: Check for other possibilities
+          accountType: SocialMediaAcctType;
           isPublic: boolean;
       },
   ],
@@ -92,8 +69,14 @@ A single OWL team.
   addressCountry: string;   // Country code (i.e. "US")
   logo: string;             // URL
   icon: string;             // URL
+  players:
   secondaryPhoto: string;   // URL
-  type: "TEAM"
+  type: "TEAM";
+  placement: number;
+  advantage: number;
+  ranking: {}; // TODO
+  schedule: {}; // TODO
+  aboutUrl: "https://overwatchleague.com/teams";
 }
 ```
 
@@ -118,25 +101,134 @@ Returns all players depending on passed query params.
 
 ```typescript
 {
-  data: PlayerType[];
+  data: [
+    {
+      playerId: number;
+      teamId: number;
+      role: RoleType;
+      name: string;
+      team: 'ATL' |
+        'BOS' |
+        'CDH' |
+        'DAL' |
+        'FLA' |
+        'GLA' |
+        'GZC' |
+        'HOU' |
+        'HZS' |
+        'LDN' |
+        'PAR' |
+        'PHI' |
+        'SHD' |
+        'SFS' |
+        'TOR' |
+        'VAN' |
+        'WAS';
+      eliminations_avg_per_10m: number; // Decimal (ex. 19.802417240666667)
+      deaths_avg_per_10m: number; // Decimal (ex. 3.8020641102079997)
+      hero_damage_avg_per_10m: number; // Decimal (ex. 6786.806857094964)
+      healing_avg_per_10m: number; // Decimal (ex. 0.20422892074391497)
+      ultimates_earned_avg_per_10m: number; // Decimal (ex. 2.6403222987555557)
+      final_blows_avg_per_10m: number; // Decimal (ex. 5.333451043486223)
+      time_played_total: number; // Decimal (ex. 22724.49845546484)
+    }
+  ]
 }
 ```
 
 ## **/players/{playerId}**
 
-Returns details for a specific player. This also returns the full info on player teams.
-
-```typescript
-{
-  data: PlayerType;
-}
-```
+**TODO** Returns details for a specific player. This also returns the full info on player's teams.
 
 ## **/teams/{teamId}**
 
-Response mirrors the PlayerType structure. Does not have "data" key for some reason.
+Returns _TeamType_.
 
 # **Unstyled info**
+
+```
+/matches (these are only concluded matches i think?)
+	content: massive list of matches
+	totalElements: number of matches? int
+	last: ???? true????
+	totalPages: ???? 1??? int
+	numberofElements: i assume per page int
+	size: page size? 500 int
+	number: ???? 0??? int
+	sort: ???? null???
+	first: ???? true???
+match data:
+	id: match id
+	competitors: list of teams with no new information
+	scores: list [first team above wins, second team above wins]
+	THE FOLLOWING ARE PLAYOFF MATCHES ONLY
+	round: (i assume for playoffs) int
+	ordinal: no clue?? int
+	winnersNextMatch: match id for next match
+	winnerRound: round for next match
+	winnerOrdinal: i think this is bracket position?
+	bestOf: how many its out of int
+	OK NOW WE'RE BACK TO NORMAL
+	conclusionValue: number of matches without tie breaker? int
+	conclusionStrategy: "BEST_OF" or "MINIMUM"
+	winner: team that won (as under /teams/{team id})
+	home: ???? null???
+	state: "CONCLUDED" or "PENDING" probably a "LIVE" as well?
+	status: "CONCLUDED"
+	statusReason: ???? "NORMAL"???
+	attributes: {}
+	games: list of games
+		game data:
+			id: i have no idea where this is used? but its different for each game
+			number: if its first or second or third...
+			points:
+				0: number of points for team 0
+				1: number of points for team 1
+			attributes:
+				build: OW version number? int
+				instanceID: not a fucking clue
+				map: map name
+				mapGuid: some id for the game
+				mapScore: dic
+					team1: team 0 above
+					team2: team 1 above
+			attributesVersion: '0.5.0'?????? why is this behind??????
+			players: a dumb list i don't want to describe
+			state: this is only important if you're tracking a live match
+			status: same as above
+			statusReason: not a clue
+			stats: null???
+			handle: i have no idea what this is
+			match:
+				id: match id
+	clientHints: []?????
+	bracket: fuck it here's an example
+		id	4671
+		matchConclusionValue	4
+		matchConclusionStrategy	"MINIMUM"
+		winners	8
+		teamSize	6
+		repeatableMatchUps	0
+		stage	THIS THING IS DUMB AS FUCK WHY IS THERE SO MUCH HERE
+		type	"OPEN_MATCH"
+		clientHints	[]
+		advantageComparing	"AFTER_MATCH"
+		thirdPlaceMatch	false
+		allowDraw	false
+	dateCreated: epoch date for when match was added
+	flags: []?????
+	handle:
+	competitorStatus:list where both say normal idk
+	timeZone: obvious
+	actualStartDate: epoch for start
+	actualEndDate: epoch for end
+	startDate: i assume approximate epoch
+	endDate: approximate epoch
+	showStartTime: true?
+	showEndTime: true?
+
+/schedule
+```
 
 <!-- 	id: unique identifier (int)
 	availableLanguages: ????
@@ -240,87 +332,3 @@ Response mirrors the PlayerType structure. Does not have "data" key for some rea
 			flags: empty list?
 		type: "PLAYER" thank you blizzard, very cool
 	meta: empty dic? -->
-
-```
-/matches (these are only concluded matches i think?)
-	content: massive list of matches
-	totalElements: number of matches? int
-	last: ???? true????
-	totalPages: ???? 1??? int
-	numberofElements: i assume per page int
-	size: page size? 500 int
-	number: ???? 0??? int
-	sort: ???? null???
-	first: ???? true???
-match data:
-	id: match id
-	competitors: list of teams with no new information
-	scores: list [first team above wins, second team above wins]
-	THE FOLLOWING ARE PLAYOFF MATCHES ONLY
-	round: (i assume for playoffs) int
-	ordinal: no clue?? int
-	winnersNextMatch: match id for next match
-	winnerRound: round for next match
-	winnerOrdinal: i think this is bracket position?
-	bestOf: how many its out of int
-	OK NOW WE'RE BACK TO NORMAL
-	conclusionValue: number of matches without tie breaker? int
-	conclusionStrategy: "BEST_OF" or "MINIMUM"
-	winner: team that won (as under /teams/{team id})
-	home: ???? null???
-	state: "CONCLUDED" or "PENDING" probably a "LIVE" as well?
-	status: "CONCLUDED"
-	statusReason: ???? "NORMAL"???
-	attributes: {}
-	games: list of games
-		game data:
-			id: i have no idea where this is used? but its different for each game
-			number: if its first or second or third...
-			points:
-				0: number of points for team 0
-				1: number of points for team 1
-			attributes:
-				build: OW version number? int
-				instanceID: not a fucking clue
-				map: map name
-				mapGuid: some id for the game
-				mapScore: dic
-					team1: team 0 above
-					team2: team 1 above
-			attributesVersion: '0.5.0'?????? why is this behind??????
-			players: a dumb list i don't want to describe
-			state: this is only important if you're tracking a live match
-			status: same as above
-			statusReason: not a clue
-			stats: null???
-			handle: i have no idea what this is
-			match:
-				id: match id
-	clientHints: []?????
-	bracket: fuck it here's an example
-		id	4671
-		matchConclusionValue	4
-		matchConclusionStrategy	"MINIMUM"
-		winners	8
-		teamSize	6
-		repeatableMatchUps	0
-		stage	THIS THING IS DUMB AS FUCK WHY IS THERE SO MUCH HERE
-		type	"OPEN_MATCH"
-		clientHints	[]
-		advantageComparing	"AFTER_MATCH"
-		thirdPlaceMatch	false
-		allowDraw	false
-	dateCreated: epoch date for when match was added
-	flags: []?????
-	handle:
-	competitorStatus:list where both say normal idk
-	timeZone: obvious
-	actualStartDate: epoch for start
-	actualEndDate: epoch for end
-	startDate: i assume approximate epoch
-	endDate: approximate epoch
-	showStartTime: true?
-	showEndTime: true?
-
-/schedule
-```
