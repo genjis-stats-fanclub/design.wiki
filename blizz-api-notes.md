@@ -1,6 +1,6 @@
 # Shared Types
 
-Object structures are shared in various API responses. Below is a list of those shared structures.
+Some data structures are shared in various API responses. Below is a list of those shared structures.
 
 ## **RoleType**
 
