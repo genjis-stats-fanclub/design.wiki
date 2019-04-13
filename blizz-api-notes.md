@@ -80,7 +80,7 @@ A single OWL team.
 }
 ```
 
-### **TeamAbbrType**
+## **TeamAbbrType**
 
 Three digit abbreviations for team names.
 
