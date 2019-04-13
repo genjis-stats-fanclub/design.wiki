@@ -2,7 +2,7 @@
 
 Object structures are shared in various API responses. Below is a list of those shared structures.
 
-### **RoleType**
+## **RoleType**
 
 The role assigned to a player.
 
@@ -10,7 +10,7 @@ The role assigned to a player.
 'offense' | 'support' | 'tank';
 ```
 
-### **PlayerType**
+## **PlayerType**
 
 A single OWL player.
 
@@ -47,7 +47,7 @@ A single OWL player.
 }
 ```
 
-### **TeamType**
+## **TeamType**
 
 A single OWL team.
 
@@ -99,22 +99,22 @@ A single OWL team.
 
 # API Routes
 
-### **Base Path**
+## **Base Path**
 
 All routes listed below are based upon the base path **https://api.overwatchleague.com**.
 
-### **/stats/players**
+## **/stats/players**
 
 Returns all players depending on passed query params.
 
-#### **Request**
+### **Request**
 
 - Request Type: GET
 - Query Params:
   - stage_id: "regular_season" | "postseason"
   - season: 2018 | 2019
 
-#### **Response**
+### **Response**
 
 ```typescript
 {
@@ -122,7 +122,7 @@ Returns all players depending on passed query params.
 }
 ```
 
-### **/players/{playerId}**
+## **/players/{playerId}**
 
 Returns details for a specific player. This also returns the full info on player teams.
 
@@ -132,7 +132,7 @@ Returns details for a specific player. This also returns the full info on player
 }
 ```
 
-### **/teams/{team id}**
+## **/teams/{team id}**
 
 Response mirrors the PlayerType structure. Does not have "data" key for some reason.
 
