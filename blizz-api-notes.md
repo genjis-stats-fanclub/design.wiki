@@ -162,7 +162,7 @@ Returns all teams, divisions, and league information.
 - Request Type: GET
 - Query Params: TODO
 
-### ***Response**
+### **Response**
 
 ```typescript
 {
