@@ -153,6 +153,47 @@ Returns all players depending on passed query params.
 
 Returns [TeamType](#TeamType).
 
+## **/teams**
+
+Returns all teams, divisions, and league information.
+
+### **Request**
+
+- Request Type: GET
+- Query Params: TODO
+
+### ***Response**
+
+```typescript
+{
+id: number;    //61, may change with new season
+availableLanguages: LanguageType[];
+name: "The Overwatch League";
+description: string;   //description of the league
+competitors: [    //list of all teams
+    {
+        competitor: TeamType;
+        division:
+            id: number    //61
+    }
+];
+game: "OVERWATCH";
+logo: string;   //URL
+competitorType: "TEAM";
+owl_divisions: [
+//TODO Determine if we want a division type 
+];
+strings:{
+    owl.teams.divisions.atlantic:	"Atlantic Division";
+    owl.teams.divisions.pacific:	"Pacific Division";
+    owl.teams.divisions.all:	"All Teams";
+    owl.teams.roster.close:	"Close";
+    owl.teams.roster.team-website:	"Team Website";
+    owl.teams.roster.view-roster:	"View Roster";
+    owl.teams.title:	"The Teams"
+}
+```
+
 # **Unstyled info**
 
 ```
