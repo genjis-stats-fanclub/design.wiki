@@ -31,6 +31,7 @@ The languages that players can speak.
 ## **TeamType**
 
 A single OWL team.
+**TODO** Build out players key
 
 ```typescript
 {
@@ -69,7 +70,7 @@ A single OWL team.
   addressCountry: string;   // Country code (i.e. "US")
   logo: string;             // URL
   icon: string;             // URL
-  players:
+  players: {}
   secondaryPhoto: string;   // URL
   type: "TEAM";
   placement: number;
