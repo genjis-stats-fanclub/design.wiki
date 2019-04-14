@@ -21,7 +21,7 @@ The types of social media accounts assigned to a Player or Team.
 
 ## **LanguageType**
 
-The languages that players can speak.
+Languages player information is available in.
 **TODO** Have not checked for all options
 
 ```typescript
