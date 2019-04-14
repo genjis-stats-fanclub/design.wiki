@@ -75,9 +75,6 @@ A single OWL team.
   type: "TEAM";
   placement: number;
   advantage: number;
-  ranking: {}; // TODO
-  schedule: {}; // TODO
-  aboutUrl: "https://overwatchleague.com/teams";
 }
 ```
 
@@ -184,12 +181,12 @@ owl_divisions: [
 //TODO Determine if we want a division type 
 ];
 strings:{
-    owl.teams.divisions.atlantic:	"Atlantic Division";
-    owl.teams.divisions.pacific:	"Pacific Division";
-    owl.teams.divisions.all:	"All Teams";
-    owl.teams.roster.close:	"Close";
-    owl.teams.roster.team-website:	"Team Website";
-    owl.teams.roster.view-roster:	"View Roster";
+    owl.teams.divisions.atlantic: "Atlantic Division";
+    owl.teams.divisions.pacific: "Pacific Division";
+    owl.teams.divisions.all: "All Teams";
+    owl.teams.roster.close: "Close";
+    owl.teams.roster.team-website: "Team Website";
+    owl.teams.roster.view-roster: "View Roster";
     owl.teams.title:	"The Teams"
 }
 ```
